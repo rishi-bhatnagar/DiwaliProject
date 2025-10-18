@@ -1,0 +1,192 @@
+/* General */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #ffb347, #ff6a00, #b34700);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+/* Ensure full page height */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Page background */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+
+  /* Diwali gradient background */
+  background: linear-gradient(to bottom, #2b0b3d, #4b0f6b, #6a1f8f);
+
+  /* Optional mandala pattern overlay */
+  background-image: url('https://i.ibb.co/X5X5F5C/mandala-pattern.png');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-blend-mode: overlay;
+
+  background-attachment: scroll; /* scrolls with page content */
+  background-position: center top;
+}
+
+
+/* Canvas for fireworks */
+#fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  background: radial-gradient(circle at bottom, #000, #2b0000);
+}
+
+/* Header */
+header {
+  padding: 40px 20px;
+  text-shadow: 0 0 20px #ffd700;
+  animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #ffd700; }
+  to { text-shadow: 0 0 25px #fff, 0 0 45px #ffcc00; }
+}
+header h1 { font-size: 3rem; }
+header p { font-size: 1.3rem; margin-top: 10px; }
+
+/* Hero Section */
+.hero {
+  margin-top: 40px; padding: 60px 20px;
+}
+
+/* Flashing text */
+#flashing-text {
+  font-size: 2.5rem; margin-bottom: 20px; font-weight: bold;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ffd700, 0 0 30px #ff6a00;
+}
+
+
+/* Diyas design - more realistic */
+.diyas { display:flex; justify-content:center; gap:25px; margin:30px 0; }
+.diya {
+  width: 60px; height: 35px;
+  background: radial-gradient(circle at 50% 70%, #ff9900 30%, #b34700 100%);
+  border-radius: 50% 50% 30% 30%;
+  position: relative;
+  box-shadow: 0 0 15px rgba(255,140,0,0.8);
+}
+.flame {
+  position: absolute; top: -25px; left: 50%; width: 15px; height: 25px;
+  background: radial-gradient(circle, #fff200 10%, #ff6a00 80%);
+  border-radius: 50%; transform: translateX(-50%);
+  animation: flicker 0.15s infinite alternate;
+  box-shadow: 0 0 20px #ffae00;
+}
+@keyframes flicker {
+  0% { transform: translateX(-50%) scaleY(1); opacity:0.9; }
+  100% { transform: translateX(-50%) scaleY(1.2); opacity:1; }
+}
+
+/* Hero Text */
+.hero h2 {
+  margin-top: 20px; font-size:1.8rem; text-shadow:0 0 15px #fff;
+}
+
+/* Content Section */
+.content {
+  background: rgba(89, 1, 1, 0.1); margin:60px auto;
+  padding:30px; width:85%; border-radius:15px;
+  box-shadow: 0 0 25px #f48739;
+}
+.content h3 { font-size:1.8rem; margin-bottom:15px; text-shadow:0 0 10px #fff; }
+.content p, .content ul { font-size:1.1rem; line-height:1.8; }
+.content ul { list-style:none; padding:0; }
+.content li { margin:8px 0; }
+
+/* Greeting Section */
+.greeting {
+  padding:60px 20px;
+  background: linear-gradient(45deg, #f48739, #ffb347);
+  color:#fff; border-top:2px solid #fff;
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+  from { box-shadow:0 0 20px #ff9a00; }
+  to { box-shadow:0 0 40px #ffd700; }
+}
+.greeting h2 { font-size:2.2rem; margin-bottom:10px; }
+
+/* Footer */
+footer {
+  background: rgba(0,0,0,0.3); padding:15px; font-size:0.9rem; color:#fff;
+}
+
+/* Optional: glowing area near diyas */
+.hero {
+  position: relative;
+  padding: 60px 20px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 80%;
+  height: 300px;
+  background: radial-gradient(circle, rgba(240, 123, 5, 0.618) 0%, transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Sparkle elements */
+.sparkle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: radial-gradient(circle, #fffacd, #ffda70);
+  border-radius: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: sparkleAnim linear infinite;
+  z-index: -1;
+}
+
+@keyframes sparkleAnim {
+  0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+  50% { transform: translateY(-50px) scale(1); opacity: 1; }
+  100% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+}
+
+#animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* clicks go through */
+  z-index: -1;           /* behind main content */
+}
+
+
+.diwali-message {
+  margin: 20px auto;
+  max-width: 600px;
+  font-size: 18px;
+  color: #ffd700; /* golden color */
+  text-align: center;
+  line-height: 1.5;
+  font-weight: 500;
+  text-shadow: 
+    0 0 5px #fff,
+    0 0 10px #ffea00,
+    0 0 20px #ffb700;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #fff, 0 0 10px #ffea00, 0 0 20px #ffb700; }
+  100% { text-shadow: 0 0 10px #fff, 0 0 20px #ffea00, 0 0 30px #ffb700; }
+}
